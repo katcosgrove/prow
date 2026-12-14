@@ -45,7 +45,7 @@ var aiPolicyRe = regexp.MustCompile(`(?mi)^/ai-policy(?:[ \t]+@([a-z0-9](?:[a-z0
 
 // policySummary is a short paraphrase of the policy. The linked page is
 // authoritative; keep this in sync with it when the policy changes.
-const policySummary = `- **You are ultimately responsible.** AI tools may help you write a PR, but you must understand all of it and be able to explain it.
+const policySummary = `- **You are ultimately responsible.** AI tools may help you write a PR or issue, but you must understand all of it and be able to explain it.
 - **Disclose AI use in the description.** For example, including “This PR was written in part with the assistance of generative AI,” is sufficient.
 - **No AI co-authors.** Listing AI tooling as a co-author, co-signing commits using an AI tool, or using the assisted-by, co-developed or similar commit trailer is not allowed.
 - **Verify before you submit.** Do not leave the first review of AI generated changes to the reviewers. Verify the changes (code review, testing, etc.) before submitting your PR.
