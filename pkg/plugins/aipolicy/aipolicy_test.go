@@ -140,7 +140,7 @@ func TestAIPolicyComment(t *testing.T) {
 			}
 			got := fc.IssueComments[5][0].Body
 
-			for _, want := range []string{PolicyURL, tc.wantKind, "Disclose it in the PR description"} {
+			for _, want := range []string{PolicyURL, tc.wantKind, "Disclose AI use in the description", "Repeated violations may result in losing access"} {
 				if !strings.Contains(got, want) {
 					t.Errorf("comment is missing %q:\n%s", want, got)
 				}

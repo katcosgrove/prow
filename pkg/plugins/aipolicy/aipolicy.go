@@ -45,11 +45,13 @@ var aiPolicyRe = regexp.MustCompile(`(?mi)^/ai-policy(?:[ \t]+@([a-z0-9](?:[a-z0
 
 // policySummary is a short paraphrase of the policy. The linked page is
 // authoritative; keep this in sync with it when the policy changes.
-const policySummary = `- **You own every change.** AI tools may help you write a PR, but you must understand all of it and be able to explain it. If you can't explain an AI-assisted change when a reviewer asks, the PR may be closed.
-- **Disclose it in the PR description.** A short note saying AI tools assisted with the PR is enough.
-- **No AI co-authors.** Don't list an AI tool as a co-author, co-sign commits with one, or add ` + "`Assisted-by`" + `, ` + "`Co-developed-by`" + ` or similar trailers. AI tools can't sign the CLA.
-- **Verify before you submit.** Review and test AI-generated changes yourself; reviewers shouldn't be the first to look at them.
-- **Keep it human-sized.** Large AI-generated PRs and AI-written commit messages aren't accepted, and replies to review comments should come from you, not from an AI tool.`
+const policySummary = `- **You are ultimately responsible.** AI tools may help you write a PR, but you must understand all of it and be able to explain it. If you can't explain an AI-assisted change when a reviewer asks, the PR may be closed.
+- **Disclose AI use in the description.** For example, including “This PR was written in part with the assistance of generative AI,” is sufficient.
+- **No AI co-authors.** Listing AI tooling as a co-author, co-signing commits using an AI tool, or using the assisted-by, co-developed or similar commit trailer is not allowed.
+- **Verify before you submit.** Do not leave the first review of AI generated changes to the reviewers. Verify the changes (code review, testing, etc.) before submitting your PR.
+- **Engage with reviewers yourself.** When responding to review or issue comments, you must do so without relying solely on AI tools. Reviewers want to engage directly with you, not with generated responses.
+
+Violation of the AI policy may result in your PR or issue being closed. Repeated violations may result in losing access to the Kubernetes organization.`
 
 func init() {
 	plugins.RegisterGenericCommentHandler(PluginName, handleGenericComment, helpProvider)
